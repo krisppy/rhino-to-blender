@@ -1,4 +1,15 @@
-# Rhino 9 Bridge for Blender (`v1.3.3`)
+<p align="center">
+  <img src="assets/banner.jpg" alt="Rhino 9 Bridge — Two-Way NURBS & SubD Bridge for Blender" width="560" />
+</p>
+
+<h1 align="center">Rhino 9 Bridge for Blender</h1>
+
+<p align="center">
+  <a href="https://github.com/krisppy/rhino-to-blender/releases/latest"><img src="https://img.shields.io/github/v/release/krisppy/rhino-to-blender?style=flat-square&color=f97316" alt="Latest Release" /></a>
+  <img src="https://img.shields.io/badge/Blender-4.2%2B%20%7C%205.x-EA7600?style=flat-square&logo=blender&logoColor=white" alt="Blender 4.2+ / 5.x" />
+  <img src="https://img.shields.io/badge/Rhino-9%20(CPython%203)-2563eb?style=flat-square" alt="Rhino 9" />
+  <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-blue?style=flat-square" alt="License" />
+</p>
 
 Two-way NURBS / SubD bridge between **Rhino 9** and **Blender** (4.2+) with Dual-Engine Tessellation & QuadRemesh.
 
