@@ -1,13 +1,14 @@
 bl_info = {
     "name": "Rhino 9 Bridge",
     "author": "Kris Pruekvimolphan",
-    "version": (1, 4, 2),
+    "version": (1, 4, 3),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > Rhino 9",
     "description": "Two-way NURBS/SubD bridge between Rhino 9 and Blender with Dual-Engine Tessellation & QuadRemesh",
     "category": "Import-Export",
 }
 
+import importlib
 import bpy
 from bpy.props import (
     BoolProperty,
@@ -17,7 +18,15 @@ from bpy.props import (
     StringProperty,
 )
 
-from . import cinema_ui, client, handler, operators, preferences, ui
+if "cinema_ui" in locals():
+    importlib.reload(client)
+    importlib.reload(handler)
+    importlib.reload(preferences)
+    importlib.reload(operators)
+    importlib.reload(cinema_ui)
+    importlib.reload(ui)
+else:
+    from . import cinema_ui, client, handler, operators, preferences, ui
 
 
 def _on_remesh_preset_update(self, context):
