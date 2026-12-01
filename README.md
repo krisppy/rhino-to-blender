@@ -29,10 +29,13 @@ Two-way NURBS / SubD bridge between **Rhino 9** and **Blender** (4.2+) with Dual
 - **Zero External Dependencies:** Communicates over local TCP (`127.0.0.1:19890`) using the bundled Rhino 9 CPython 3 bridge server script.
 
 ## Installation
-1. Download the latest `rhino9-blender-addon-v1.4.0.zip` from [Releases](https://github.com/krisppy/rhino-to-blender/releases) (or zip the `rhino_bridge/` folder).
+1. Download the latest `rhino9-blender-addon-v1.4.1.zip` from [Releases](https://github.com/krisppy/rhino-to-blender/releases) (or zip the `rhino_bridge/` folder).
 2. In **Blender**, go to **Edit → Preferences → Add-ons**.
 3. Click the top-right drop-down (or **Install...**) → **Install from Disk...** and select the `.zip` file.
-4. Enable **Import-Export: Rhino 9 Bridge** (restart Blender if upgrading over an older version).
+4. Enable **Import-Export: Rhino 9 Bridge**.
+
+> [!IMPORTANT]
+> **Restart Blender once after installing or upgrading** so the **Cinema Slate** floating viewport card initializes cleanly.
 
 ## Usage
 1. In **Blender**, open the 3D Viewport sidebar (`N`) → **Rhino 9** tab.

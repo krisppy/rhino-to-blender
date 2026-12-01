@@ -1,7 +1,7 @@
 bl_info = {
     "name": "Rhino 9 Bridge",
     "author": "Kris Pruekvimolphan",
-    "version": (1, 4, 0),
+    "version": (1, 4, 1),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > Rhino 9",
     "description": "Two-way NURBS/SubD bridge between Rhino 9 and Blender with Dual-Engine Tessellation & QuadRemesh",

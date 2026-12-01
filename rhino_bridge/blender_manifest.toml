@@ -1,11 +1,13 @@
 schema_version = "1.0.0"
 
 id = "rhino_bridge"
-version = "1.4.0"
+version = "1.4.1"
 name = "Rhino 9 Bridge"
 tagline = "Two-way NURBS/SubD bridge between Rhino 9 and Blender with Dual-Engine Tessellation & QuadRemesh"
 maintainer = "Kris Pruekvimolphan"
 type = "add-on"
+
+website = "https://github.com/krisppy/rhino-to-blender"
 
 blender_version_min = "4.2.0"
 

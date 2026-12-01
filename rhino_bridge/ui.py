@@ -19,26 +19,40 @@ class RHINO_OT_SwitchToCard(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class RHINO_PT_MainPanel(bpy.types.Panel):
-    bl_label = "Rhino 9 Bridge (v1.4.0)"
-    bl_idname = "RHINO_PT_MainPanel"
+class RHINO_PT_CardHostPanel(bpy.types.Panel):
+    """Transparent tab host active only while the Cinema Slate floating card is on."""
+    bl_idname = "RHINO_PT_CardHostPanel"
+    bl_label = "Rhino 9"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Rhino 9"
     bl_options = {"HIDE_HEADER"}
 
-    def draw(self, context):
-        if cinema_ui.is_card_active(context):
-            cinema_ui.note_panel_drawn(context)
-            return
+    @classmethod
+    def poll(cls, context):
+        return cinema_ui.is_card_active(context)
 
+    def draw(self, context):
+        cinema_ui.note_panel_drawn(context)
+
+
+class RHINO_PT_MainPanel(bpy.types.Panel):
+    bl_label = "Rhino 9 Bridge (v1.4.1)"
+    bl_idname = "RHINO_PT_MainPanel"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = "Rhino 9"
+
+    @classmethod
+    def poll(cls, context):
+        return not cinema_ui.is_card_active(context)
+
+    def draw(self, context):
         layout = self.layout
         scene = context.scene
         wm = context.window_manager
 
-        hdr = layout.row(align=True)
-        hdr.label(text="Rhino 9 Bridge (v1.4.0)", icon="MESH_CUBE")
-        hdr.operator("rhino.switch_to_card", text="Cinema Card", icon="WINDOW")
+        layout.operator("rhino.switch_to_card", text="Switch to Cinema Card", icon="WINDOW")
 
         if cinema_ui._STATE.get("failed"):
             err_box = layout.box()
@@ -214,6 +228,7 @@ class RHINO_PT_BrepToolsPanel(bpy.types.Panel):
 
 CLASSES = (
     RHINO_OT_SwitchToCard,
+    RHINO_PT_CardHostPanel,
     RHINO_PT_MainPanel,
     RHINO_PT_SyncOptionsPanel,
     RHINO_PT_TessellationPanel,
