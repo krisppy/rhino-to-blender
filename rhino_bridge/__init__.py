@@ -1,7 +1,7 @@
 bl_info = {
     "name": "Rhino 9 Bridge",
     "author": "Kris Pruekvimolphan",
-    "version": (1, 4, 3),
+    "version": (1, 5, 0),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > Rhino 9",
     "description": "Two-way NURBS/SubD bridge between Rhino 9 and Blender with Dual-Engine Tessellation & QuadRemesh",
@@ -23,10 +23,11 @@ if "cinema_ui" in locals():
     importlib.reload(handler)
     importlib.reload(preferences)
     importlib.reload(operators)
+    importlib.reload(updater)
     importlib.reload(cinema_ui)
     importlib.reload(ui)
 else:
-    from . import cinema_ui, client, handler, operators, preferences, ui
+    from . import cinema_ui, client, handler, operators, preferences, ui, updater
 
 
 def _on_remesh_preset_update(self, context):
@@ -241,6 +242,12 @@ def register():
     ui.register()
     cinema_ui.register()
     bpy.types.VIEW3D_MT_edit_mesh_select_similar.append(_menu_select_similar)
+
+    def _auto_upd_enabled():
+        addon = bpy.context.preferences.addons.get(__package__)
+        return bool(addon and getattr(addon.preferences, "auto_check_updates", True))
+
+    updater.schedule_startup_check(_auto_upd_enabled)
 
 
 def unregister():

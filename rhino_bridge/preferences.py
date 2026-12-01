@@ -56,7 +56,15 @@ class RhinoBridgePreferences(bpy.types.AddonPreferences):
         update=_redraw_viewports,
     )
 
+    auto_check_updates: bpy.props.BoolProperty(
+        name="Auto-check for updates on startup",
+        description="Check GitHub Releases once every 24 hours when Blender starts (requires Online Access)",
+        default=True,
+    )
+
     def draw(self, context):
+        from . import updater
+
         layout = self.layout
         box = layout.box()
         box.label(text="Interface (Cinema Slate):", icon="WINDOW")
@@ -66,6 +74,8 @@ class RhinoBridgePreferences(bpy.types.AddonPreferences):
             row.prop(self, "ui_brightness")
             row.prop(self, "ui_corner_radius")
             box.prop(self, "ui_cta_style")
+
+        updater.draw_prefs_box(layout, self, "rhino.check_updates", "rhino.open_release_page")
 
 
 class RHINO_OT_OpenPreferences(bpy.types.Operator):
@@ -78,9 +88,33 @@ class RHINO_OT_OpenPreferences(bpy.types.Operator):
         return {"FINISHED"}
 
 
+class RHINO_OT_CheckUpdates(bpy.types.Operator):
+    bl_idname = "rhino.check_updates"
+    bl_label = "Check for Updates"
+    bl_description = "Check GitHub Releases for a newer version of Rhino 9 Bridge"
+
+    def execute(self, context):
+        from . import updater
+        updater.check_async(force=True)
+        return {"FINISHED"}
+
+
+class RHINO_OT_OpenReleasePage(bpy.types.Operator):
+    bl_idname = "rhino.open_release_page"
+    bl_label = "Open Release Page"
+    bl_description = "Open the latest Rhino 9 Bridge release page on GitHub"
+
+    def execute(self, context):
+        from . import updater
+        updater.open_release_page()
+        return {"FINISHED"}
+
+
 CLASSES = (
     RhinoBridgePreferences,
     RHINO_OT_OpenPreferences,
+    RHINO_OT_CheckUpdates,
+    RHINO_OT_OpenReleasePage,
 )
 
 

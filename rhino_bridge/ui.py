@@ -37,7 +37,7 @@ class RHINO_PT_CardHostPanel(bpy.types.Panel):
 
 
 class RHINO_PT_MainPanel(bpy.types.Panel):
-    bl_label = "Rhino 9 Bridge (v1.4.3)"
+    bl_label = "Rhino 9 Bridge (v1.5.0)"
     bl_idname = "RHINO_PT_MainPanel"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
