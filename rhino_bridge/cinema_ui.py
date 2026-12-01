@@ -17,7 +17,7 @@ import gpu
 from gpu_extras.batch import batch_for_shader
 
 TAB_NAME = "Rhino 9"
-VERSION_STR = "1.5.0"
+VERSION_STR = "1.5.1"
 CARD_WIDTH = 286.0
 TAB_STRIP_W = 26.0
 PAD = 14.0
