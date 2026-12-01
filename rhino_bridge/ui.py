@@ -1,17 +1,49 @@
 import bpy
 
+from . import cinema_ui
+
+
+class RHINO_OT_SwitchToCard(bpy.types.Operator):
+    bl_idname = "rhino.switch_to_card"
+    bl_label = "Cinema Card UI"
+    bl_description = "Switch to the Cinema Slate floating viewport card interface"
+
+    def execute(self, context):
+        prefs = cinema_ui._get_prefs(context)
+        if prefs is not None:
+            prefs.ui_style = "CARD"
+        cinema_ui._STATE["failed"] = None
+        if cinema_ui._STATE.get("handle") is None:
+            cinema_ui.register_card()
+        cinema_ui._tag_redraw_all()
+        return {"FINISHED"}
+
 
 class RHINO_PT_MainPanel(bpy.types.Panel):
-    bl_label = "Rhino 9 Bridge (v1.3.3)"
+    bl_label = "Rhino 9 Bridge (v1.4.0)"
     bl_idname = "RHINO_PT_MainPanel"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
     bl_category = "Rhino 9"
+    bl_options = {"HIDE_HEADER"}
 
     def draw(self, context):
+        if cinema_ui.is_card_active(context):
+            cinema_ui.note_panel_drawn(context)
+            return
+
         layout = self.layout
         scene = context.scene
         wm = context.window_manager
+
+        hdr = layout.row(align=True)
+        hdr.label(text="Rhino 9 Bridge (v1.4.0)", icon="MESH_CUBE")
+        hdr.operator("rhino.switch_to_card", text="Cinema Card", icon="WINDOW")
+
+        if cinema_ui._STATE.get("failed"):
+            err_box = layout.box()
+            err_box.label(text="Cinema Card fallback active:", icon="ERROR")
+            err_box.label(text=str(cinema_ui._STATE["failed"])[:64])
 
         # Compact status pill row
         box = layout.box()
@@ -59,6 +91,10 @@ class RHINO_PT_TessellationPanel(bpy.types.Panel):
     bl_region_type = "UI"
     bl_category = "Rhino 9"
     bl_order = 2
+
+    @classmethod
+    def poll(cls, context):
+        return not cinema_ui.is_card_active(context)
 
     def draw(self, context):
         layout = self.layout
@@ -121,6 +157,10 @@ class RHINO_PT_SyncOptionsPanel(bpy.types.Panel):
     bl_options = {"DEFAULT_CLOSED"}
     bl_order = 1
 
+    @classmethod
+    def poll(cls, context):
+        return not cinema_ui.is_card_active(context)
+
     def draw_header(self, context):
         scene = context.scene
         scope_txt = "Sel" if scene.prop_rhino_only_selected else "All"
@@ -157,6 +197,10 @@ class RHINO_PT_BrepToolsPanel(bpy.types.Panel):
     bl_options = {"DEFAULT_CLOSED"}
     bl_order = 3
 
+    @classmethod
+    def poll(cls, context):
+        return not cinema_ui.is_card_active(context)
+
     def draw(self, context):
         layout = self.layout
         grid = layout.grid_flow(row_major=True, columns=2, even_columns=True, align=True)
@@ -169,6 +213,7 @@ class RHINO_PT_BrepToolsPanel(bpy.types.Panel):
 
 
 CLASSES = (
+    RHINO_OT_SwitchToCard,
     RHINO_PT_MainPanel,
     RHINO_PT_SyncOptionsPanel,
     RHINO_PT_TessellationPanel,

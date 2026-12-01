@@ -1,0 +1,94 @@
+import bpy
+
+
+def _redraw_viewports(self, context):
+    try:
+        for win in bpy.context.window_manager.windows:
+            for area in win.screen.areas:
+                if area.type == "VIEW_3D":
+                    area.tag_redraw()
+    except Exception:
+        pass
+
+
+class RhinoBridgePreferences(bpy.types.AddonPreferences):
+    bl_idname = __package__
+
+    ui_style: bpy.props.EnumProperty(
+        name="Interface Style",
+        description="Choose between the Cinema Slate floating viewport card or Blender's classic N-Panel",
+        items=[
+            ("CARD", "Floating Card (Cinema Slate)", "Modern top-lit floating card in the 3D Viewport"),
+            ("CLASSIC", "Classic Blender Panel", "Standard Blender N-Panel sidebar layout"),
+        ],
+        default="CARD",
+        update=_redraw_viewports,
+    )
+
+    ui_brightness: bpy.props.FloatProperty(
+        name="Card Brightness",
+        description="Adjust the surface brightness of the Cinema Slate floating card",
+        default=1.0,
+        min=0.75,
+        max=1.35,
+        precision=2,
+        update=_redraw_viewports,
+    )
+
+    ui_corner_radius: bpy.props.FloatProperty(
+        name="Corner Radius",
+        description="Corner rounding of the Cinema Slate card and controls",
+        default=8.0,
+        min=2.0,
+        max=14.0,
+        precision=0,
+        update=_redraw_viewports,
+    )
+
+    ui_cta_style: bpy.props.EnumProperty(
+        name="Primary Button Accent",
+        description="Accent color used for primary action buttons",
+        items=[
+            ("AMBER", "Amber Hero", "Warm amber primary CTA with electric cyan active states"),
+            ("CYAN", "Cyan Hero", "Electric cyan primary CTA matching active controls"),
+        ],
+        default="AMBER",
+        update=_redraw_viewports,
+    )
+
+    def draw(self, context):
+        layout = self.layout
+        box = layout.box()
+        box.label(text="Interface (Cinema Slate):", icon="WINDOW")
+        box.prop(self, "ui_style")
+        if self.ui_style == "CARD":
+            row = box.row(align=True)
+            row.prop(self, "ui_brightness")
+            row.prop(self, "ui_corner_radius")
+            box.prop(self, "ui_cta_style")
+
+
+class RHINO_OT_OpenPreferences(bpy.types.Operator):
+    bl_idname = "rhino.open_preferences"
+    bl_label = "Addon Preferences"
+    bl_description = "Open Rhino 9 Bridge preferences"
+
+    def execute(self, context):
+        bpy.ops.preferences.addon_show(module=__package__)
+        return {"FINISHED"}
+
+
+CLASSES = (
+    RhinoBridgePreferences,
+    RHINO_OT_OpenPreferences,
+)
+
+
+def register():
+    for cls in CLASSES:
+        bpy.utils.register_class(cls)
+
+
+def unregister():
+    for cls in reversed(CLASSES):
+        bpy.utils.unregister_class(cls)

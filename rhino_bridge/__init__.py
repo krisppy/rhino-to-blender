@@ -1,7 +1,7 @@
 bl_info = {
     "name": "Rhino 9 Bridge",
     "author": "Kris Pruekvimolphan",
-    "version": (1, 3, 3),
+    "version": (1, 4, 0),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > Rhino 9",
     "description": "Two-way NURBS/SubD bridge between Rhino 9 and Blender with Dual-Engine Tessellation & QuadRemesh",
@@ -17,7 +17,7 @@ from bpy.props import (
     StringProperty,
 )
 
-from . import client, handler, operators, ui
+from . import cinema_ui, client, handler, operators, preferences, ui
 
 
 def _on_remesh_preset_update(self, context):
@@ -227,16 +227,20 @@ def register():
     for name, prop in WM_PROPS.items():
         setattr(bpy.types.WindowManager, name, prop)
 
+    preferences.register()
     operators.register()
     ui.register()
+    cinema_ui.register()
     bpy.types.VIEW3D_MT_edit_mesh_select_similar.append(_menu_select_similar)
 
 
 def unregister():
+    cinema_ui.unregister()
     client.stop_live_link()
     bpy.types.VIEW3D_MT_edit_mesh_select_similar.remove(_menu_select_similar)
     ui.unregister()
     operators.unregister()
+    preferences.unregister()
 
     for name in WM_PROPS:
         if hasattr(bpy.types.WindowManager, name):
