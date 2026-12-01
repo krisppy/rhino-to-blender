@@ -17,7 +17,7 @@ import gpu
 from gpu_extras.batch import batch_for_shader
 
 TAB_NAME = "Rhino 9"
-VERSION_STR = "1.4.1"
+VERSION_STR = "1.4.2"
 CARD_WIDTH = 286.0
 TAB_STRIP_W = 26.0
 PAD = 14.0
@@ -149,10 +149,28 @@ def _theme_tokens(context=None):
     }
 
 
+def _current_tab_name() -> str:
+    """Return the live bl_category (respects CleanPanels / Simple Tabs renames)."""
+    try:
+        from . import ui
+        cat = getattr(ui.RHINO_PT_CardHostPanel, "bl_category", "")
+        if cat:
+            return cat
+    except Exception:
+        pass
+    return _STATE.get("live_category") or TAB_NAME
+
+
 def note_panel_drawn(context):
     area = getattr(context, "area", None)
     if area is None or area.type != "VIEW_3D":
         return
+    for r in area.regions:
+        if r.type == "UI":
+            cat = getattr(r, "active_panel_category", "")
+            if cat and cat != "UNSUPPORTED":
+                _STATE["live_category"] = cat
+            break
     _STATE["panel_seen"][area.as_pointer()] = time.time()
     if not _STATE["was_visible"]:
         _STATE["was_visible"] = True
@@ -167,12 +185,13 @@ def _area_shows_card(context, area) -> bool:
     space = area.spaces.active
     if not getattr(space, "show_region_ui", False):
         return False
+    expected = _current_tab_name()
     for region in area.regions:
         if region.type == "UI":
             if region.width < 40:
                 return False
             cat = getattr(region, "active_panel_category", "")
-            if cat == TAB_NAME:
+            if cat in (TAB_NAME, expected) or (cat and cat == _STATE.get("live_category")):
                 return True
             if cat in ("", "UNSUPPORTED"):
                 last_seen = _STATE["panel_seen"].get(area.as_pointer(), 0.0)
