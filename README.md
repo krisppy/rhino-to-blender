@@ -47,5 +47,9 @@ Two-way NURBS / SubD bridge between **Rhino 9** and **Blender** (4.2+) with Dual
 - **Blender** 4.2.0 or newer
 - **Rhino 9** with ScriptEditor (CPython 3)
 
+## Support, Feedback & Discussions
+- **Bug Reports & Feature Requests:** Open a structured report in **[Issues](https://github.com/krisppy/rhino-to-blender/issues/new/choose)**.
+- **Questions, Ideas & Show and Tell:** Join the community in **[Discussions](https://github.com/krisppy/rhino-to-blender/discussions)**.
+
 ## License
 GNU General Public License v3.0 or later (`GPL-3.0-or-later`).
