@@ -13,6 +13,8 @@
 
 Two-way NURBS / SubD bridge between **Rhino 9** and **Blender** (4.2+) with Dual-Engine Tessellation & QuadRemesh.
 
+> **Support Development ($3+ on Gumroad):** Rhino 9 Bridge is open-source (GPL-3.0). If it saves you time in your pipeline, please consider picking it up for **$3+ on [Gumroad](https://pkrisppy.gumroad.com/l/ystxcr)** — every purchase directly helps support ongoing maintenance and new free 3D tools.
+
 ## Cinema Slate Viewport UI
 <p align="center">
   <img src="assets/rhino-n-panel.png" alt="Rhino 9 Bridge Cinema Slate Floating Card UI" width="320" />
